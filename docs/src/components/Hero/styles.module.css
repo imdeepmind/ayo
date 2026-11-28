@@ -3,20 +3,19 @@
   padding-top: 72px;
   padding-bottom: 120px;
   display: flex;
-  gap: 64px;
+  gap: 48px;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .left {
-  flex: 1 1 460px;
+  flex: 1 1 440px;
   min-width: 0;
 }
 
 .right {
-  flex: 1 1 460px;
+  flex: 1 1 480px;
   min-width: 0;
-  perspective: 950px;
 }
 
 .badge {
@@ -78,200 +77,21 @@
   display: inline-flex;
 }
 
-.orbitStage {
-  position: relative;
+.previewWrap {
   width: 100%;
-  max-width: 520px;
-  aspect-ratio: 520 / 420;
+  max-width: 560px;
   margin: 0 auto;
-  transform-style: preserve-3d;
-  animation: stageFloat 8s ease-in-out infinite;
-}
-
-.orbitFloorGlow {
-  position: absolute;
-  left: 50%;
-  top: 56%;
-  width: 72%;
-  height: 54%;
-  transform: translate(-50%, -50%) translateZ(-40px);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(225, 29, 72, 0.34), rgba(225, 29, 72, 0.06) 65%, transparent);
-  filter: blur(18px);
-  pointer-events: none;
-  animation: glowPulse 5s ease-in-out infinite;
-}
-
-.orbitRingOuter {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 92%;
-  height: 76%;
-  border-radius: 50%;
+  border-radius: 20px;
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-8deg);
-  pointer-events: none;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  background: #12121A;
 }
 
-.orbitRingInner {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 66%;
-  height: 54%;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(255, 107, 133, 0.34);
-  pointer-events: none;
-  animation: ringSpin 28s linear infinite;
-}
-
-.orbitSvg {
-  position: absolute;
-  inset: 0;
+.previewImg {
+  display: block;
   width: 100%;
-  height: 100%;
-  transform: translateZ(8px);
-}
-
-.centerNode {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) translateZ(48px);
-  width: 30%;
-  aspect-ratio: 1;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #2B121D 0%, #151520 65%, #0D0D14 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.24),
-    inset 0 -8px 20px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(255, 107, 133, 0.45),
-    0 24px 50px rgba(0, 0, 0, 0.7),
-    0 0 90px rgba(225, 29, 72, 0.48);
-  display: grid;
-  place-items: center;
-}
-
-.centerRim {
-  position: absolute;
-  inset: 0;
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 45%);
-  pointer-events: none;
-}
-
-.centerLogo {
-  position: relative;
-  width: 56%;
-  height: 56%;
-  object-fit: contain;
-  border-radius: 14px;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
-}
-
-.lockBadge {
-  position: absolute;
-  right: -12px;
-  bottom: -12px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #212131, #12121B);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 10px 24px rgba(0, 0, 0, 0.6);
-  display: grid;
-  place-items: center;
-  color: #34D399;
-}
-
-.cloudPill3d {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  color: #F7F7FA;
-  background: linear-gradient(160deg, rgba(34, 34, 49, 0.95), rgba(16, 16, 24, 0.95));
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.5),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 18px 36px rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  animation: pillFloat 5.5s ease-in-out var(--delay, 0s) infinite;
-}
-
-.cloudIcon {
-  color: #FF6B85;
-  display: inline-flex;
-}
-
-@keyframes stageFloat {
-  0%,
-  100% {
-    transform: rotateX(10deg) rotateY(-8deg) translateY(0px);
-  }
-  50% {
-    transform: rotateX(13deg) rotateY(-4deg) translateY(-6px);
-  }
-}
-
-@keyframes pillFloat {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateZ(var(--z, 32px)) translateY(0px);
-  }
-  50% {
-    transform: translate(-50%, -50%) translateZ(var(--z, 32px)) translateY(-5px);
-  }
-}
-
-@keyframes ringSpin {
-  from {
-    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(0deg) translateZ(14px);
-  }
-  to {
-    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(360deg) translateZ(14px);
-  }
-}
-
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbitStage,
-  .orbitFloorGlow,
-  .orbitRingInner,
-  .cloudPill3d {
-    animation: none;
-  }
-
-  .orbitStage {
-    transform: rotateX(10deg) rotateY(-8deg);
-  }
-
-  .orbitRingInner {
-    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-8deg) translateZ(14px);
-  }
-
-  .cloudPill3d {
-    transform: translate(-50%, -50%) translateZ(var(--z, 32px));
-  }
+  height: auto;
 }
 
 @media (max-width: 768px) {
@@ -288,9 +108,5 @@
   .subtitle {
     font-size: 17px;
     margin: 24px 0 32px;
-  }
-
-  .orbitStage {
-    transform: rotateX(6deg) rotateY(-4deg);
   }
 }
