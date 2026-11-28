@@ -1,0 +1,30 @@
+.wrapper {
+  background-color: var(--ifm-background-color);
+  color: var(--ifm-color-content);
+  font-family: var(--ifm-font-family-base);
+  font-size: 16px;
+  line-height: 1.6;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.heroWrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.heroGlow {
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1400px;
+  height: 900px;
+  background: radial-gradient(closest-side, rgba(225, 29, 72, 0.28), rgba(225, 29, 72, 0.06) 60%, transparent);
+  pointer-events: none;
+}

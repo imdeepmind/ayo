@@ -1,0 +1,36 @@
+---
+sidebar_position: 1
+slug: /
+---
+
+# Introduction
+
+<p align="center">
+  <img src="img/logo.png" alt="Ayo Logo" width="160" />
+</p>
+
+Ayo is a privacy-first, Google-Drive-style desktop application. It encrypts files on your device, splits them into chunks with Reed-Solomon erasure coding, and distributes them across multiple cloud providers you already own (AWS S3, Azure Blob, Google Cloud Storage) so no single provider ever holds a complete, readable copy of your data.
+
+## Core Capabilities
+
+- **End-to-end encryption**: Files are encrypted locally with `AES-256-GCM` before leaving your machine.
+- **Key hierarchy**: Master keys are dual-wrapped with `Argon2id`-derived KEKs (password + recovery key), with encrypted settings stored in your OS keyring.
+- **Streaming I/O**: Supports large files (5GB+) with a constant ~128MB memory footprint.
+- **Erasure coding**: Splits chunks into data and parity shards (e.g., `2+2`, `6+3`, `10+4`, `17+3`) for provider-failure resilience.
+- **Bring your own database**: Uses local SQLite by default or connects to your own local or remote PostgreSQL server.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Select file] --> B[Encrypt locally\nAES-256-GCM]
+    B --> C[Chunk + erasure coding\nReed-Solomon]
+    C --> D1[AWS S3 shards]
+    C --> D2[Azure Blob shards]
+    C --> D3[GCP shards]
+    C -. metadata .-> M[(SQLite / PostgreSQL)]
+```
+
+## License
+
+Ayo is open-source software licensed under the **MIT License** (`Copyright (c) 2026 Abhishek Chatterjee`). See the [LICENSE](https://github.com/imdeepmind/ayo/blob/develop/LICENSE) file in the [imdeepmind/ayo](https://github.com/imdeepmind/ayo) repository for full terms.

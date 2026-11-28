@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/**
+ * ROSS Docs Theme
+ * Cleanly overrides Infima variables to match the landing page visual aesthetic:
+ * Palette: #08080D background, #171722 surface, #E11D48 rose accent, Inter & Space Grotesk fonts.
+ */
+
+:root {
+  /* Typography */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.65;
+  --ifm-heading-font-weight: 700;
+
+  /* Rose Accent Palette (from landing page) */
+  --ifm-color-primary: #E11D48;
+  --ifm-color-primary-dark: #CB1A41;
+  --ifm-color-primary-darker: #C0183D;
+  --ifm-color-primary-darkest: #9E1432;
+  --ifm-color-primary-light: #FF6B85;
+  --ifm-color-primary-lighter: #FF8FA3;
+  --ifm-color-primary-lightest: #FFA6B7;
+
+  /* Canvas & Surfaces */
+  --ifm-background-color: #08080D;
+  --ifm-background-surface-color: #12121A;
+  --ifm-card-background-color: #171722;
+
+  /* Content Colors */
+  --ifm-color-content: #F7F7FA;
+  --ifm-color-content-secondary: #A9A9BB;
+  --ifm-heading-color: #FFFFFF;
+
+  /* Navbar */
+  --ifm-navbar-background-color: transparent;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: #A9A9BB;
+  --ifm-navbar-link-hover-color: #FFFFFF;
+
+  /* Sidebar Menu */
+  --ifm-menu-color: #A9A9BB;
+  --ifm-menu-color-active: #FF8FA3;
+  --ifm-menu-color-background-active: rgba(225, 29, 72, 0.14);
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+
+  /* Borders & Dividers */
+  --ifm-toc-border-color: transparent;
+  --ifm-table-border-color: rgba(255, 255, 255, 0.08);
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.02);
+  --ifm-table-head-background: #171722;
+  --ifm-table-head-color: #FFFFFF;
+  --ifm-hr-border-color: rgba(255, 255, 255, 0.08);
+
+  /* Code */
+  --ifm-code-background: rgba(255, 255, 255, 0.07);
+  --ifm-code-border-radius: 6px;
+  --ifm-code-padding-horizontal: 6px;
+  --ifm-code-padding-vertical: 2px;
+  --docusaurus-highlighted-code-line-bg: rgba(225, 29, 72, 0.18);
+
+  /* Global Shapes & Radii */
+  --ifm-global-radius: 10px;
+  --ifm-global-shadow-lw: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --ifm-global-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Base Body with Landing Page Ambient Rose Glow */
+html[data-theme='dark'] {
+  background-color: #08080D;
+  background-image: radial-gradient(ellipse 1400px 700px at 50% -120px, rgba(225, 29, 72, 0.22), transparent 75%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ifm-color-content);
+}
+
+/* Ensure Docusaurus background layers don't obscure the ambient glow */
+.main-wrapper,
+main,
+[class*='docMainContainer'],
+[class*='docItemContainer'],
+[class*='docRoot'],
+article {
+  background: transparent !important;
+}
+
+/* Navbar */
+.navbar {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Mobile Sidebar Drawer - ensure it floats on top of all page content */
+.navbar-sidebar {
+  background-color: #08080D;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: calc(var(--ifm-z-index-fixed) + 10);
+}
+
+.navbar-sidebar__backdrop {
+  z-index: calc(var(--ifm-z-index-fixed) + 5);
+}
+
+/* Desktop Sidebar */
+.theme-doc-sidebar-container {
+  border-right: none !important;
+}
+
+/* Table of Contents (Right Side Content List) */
+.table-of-contents,
+.table-of-contents__left-border,
+.table-of-contents ul {
+  border-left: none !important;
+}
+
+.menu__link {
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  box-shadow: inset 0 0 0 1px rgba(255, 107, 133, 0.25);
+  font-weight: 600;
+}
+
+/* Inline Code */
+:not(pre) > code {
+  color: #FF8FA3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Code Blocks */
+[class*='codeBlockContainer'] {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-md);
+  margin-bottom: var(--ifm-spacing-vertical);
+}
+
+/* Tables */
+table {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--ifm-global-radius);
+  background-color: #0E0E15;
+  margin: 1.5rem 0 !important;
+  table-layout: auto;
+  box-shadow: var(--ifm-global-shadow-md);
+  overflow: hidden;
+}
+
+table th {
+  background-color: #171722 !important;
+  color: #FFFFFF !important;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 13px 18px;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table td {
+  padding: 12px 18px;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  color: #B4B4C6;
+  font-size: 14px;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+table tr:last-child td {
+  border-bottom: none !important;
+}
+
+table tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+table td code {
+  white-space: normal;
+}
+
+@media (max-width: 768px) {
+  table {
+    display: block !important;
+    overflow-x: auto;
+  }
+}
