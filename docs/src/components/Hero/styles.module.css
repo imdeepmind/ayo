@@ -1,0 +1,112 @@
+.hero {
+  position: relative;
+  padding-top: 72px;
+  padding-bottom: 120px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.left {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.right {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: #CFCFDC;
+  margin-bottom: 32px;
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px #34D399;
+}
+
+.title {
+  font-size: 72px;
+  line-height: 1.02;
+  font-weight: 700;
+}
+
+.accent {
+  color: #E11D48;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #B4B4C6;
+  max-width: 540px;
+  margin: 32px 0 40px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.byosNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  font-size: 14px;
+  color: #9C9CB0;
+}
+
+.byosIcon {
+  color: #FF6B85;
+  display: inline-flex;
+}
+
+.previewWrap {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  background: #12121A;
+}
+
+.previewImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 80px;
+    gap: 48px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    margin: 24px 0 32px;
+  }
+}
